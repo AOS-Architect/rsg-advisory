@@ -5,7 +5,7 @@
 ## Pages
 
 - [Home](https://rsgadvisory.ca/): Scott Gravesande, Senior Financial Advisor, Manulife Wealth Inc., Mississauga, Ontario.
-- [Insights](https://rsgadvisory.ca/insights/): Manulife market commentary, selected perspectives, original memos, and trusted planning resources.
+- [Insights](https://rsgadvisory.ca/insights/): Manulife market commentary, selected perspectives and trusted planning resources.
 - [Market Pulse Archive](https://rsgadvisory.ca/insights/library/): Archive of monthly Market Pulse commentary from Manulife Wealth, newest first.
 - [Contact](https://rsgadvisory.ca/contact/): Request a conversation by form, phone or email.
 
