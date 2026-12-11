@@ -420,12 +420,24 @@
   .section-heading--wide { max-width: 24ch; }
   .page-title { font-size: clamp(1.75rem, 3.6vw, 3rem); max-width: 18ch; }
 
-  /* SITE NAV: second header row, every page */
-  .site-nav { border-bottom: 1px solid var(--rule); background: var(--bg); }
-  .site-nav ul { display: flex; flex-wrap: wrap; gap: 0 2rem; list-style: none; margin: 0; padding: 0; }
-  .site-nav a { display: inline-block; padding: 0.875rem 0; font-size: 0.9375rem; font-weight: 500; color: var(--fg); border-bottom: 2px solid transparent; transition: border-color 0.2s ease; }
-  .site-nav a:hover, .site-nav a[aria-current] { border-bottom-color: var(--fg); }
-  @media (max-width: 600px) { .site-nav ul { gap: 0 1.375rem; } .site-nav a { padding: 0.625rem 0; font-size: 0.875rem; } }
+  /* PHOTO AND MENU: photograph with the site menu along its lower edge; inner pages carry the menu alone */
+  .hero { position: relative; overflow: hidden; background: #14263A; }
+  .hero-photo { position: absolute; top: 0; left: 0; width: 100%; height: calc(clamp(190px, 27vw, 350px) + 56px); object-fit: cover; object-position: center 45%; }
+  .hero-photo--mountains { object-position: 84% min(-2.65vw, calc(342px - 29.2vw)); }
+  .hero-photo--pine { object-position: 12% 45%; }
+  .hero-photo--clouds { object-position: 50% 45%; }
+  .hero-photo--lake { object-position: 40% 40%; }
+  .hero-photo--street { object-position: 45% 20%; }
+  .hero-space { height: clamp(190px, 27vw, 350px); }
+  .site-nav { position: relative; background: #14263A; }
+  .hero .site-nav { background: rgba(20, 38, 58, 0.88); }
+  .site-nav ul { display: grid; grid-template-columns: repeat(6, minmax(0, auto)); justify-content: space-around; list-style: none; margin: 0; padding: 0; }
+  .site-nav a { display: flex; align-items: center; justify-content: center; min-height: 56px; font-size: 0.9375rem; font-weight: 500; color: #FFFFFF; text-align: center; text-decoration-thickness: 1px; text-underline-offset: 8px; }
+  .site-nav a:hover, .site-nav a[aria-current] { text-decoration-line: underline; }
+  .site-nav a:focus-visible { outline-color: #FFFFFF; outline-offset: -8px; }
+  @media (max-width: 899px) { .site-nav ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .site-nav ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media print { .hero-photo, .hero-space, .site-nav { display: none; } }
 </style>
 </head>
 <body>
@@ -449,17 +461,25 @@
       </div>
     </div>
   </header>
-  <nav class="site-nav" aria-label="Main">
-    <div class="container">
-      <ul>
-        <li><a href="/about/">About</a></li>
-        <li><a href="/life-events/">Life events</a></li>
-        <li><a href="/insights/" aria-current="page">Insights</a></li>
-        <li><a href="/faq/">Questions people ask</a></li>
-        <li><a href="/contact/">Contact</a></li>
-      </ul>
-    </div>
-  </nav>
+  <div class="hero">
+    <picture>
+      <source srcset="/assets/hero-clouds.webp" type="image/webp">
+      <img class="hero-photo hero-photo--clouds" src="/assets/hero-clouds.jpg" width="1512" height="604" alt="" fetchpriority="high" decoding="async">
+    </picture>
+    <div class="hero-space"></div>
+    <nav class="site-nav" aria-label="Main">
+      <div class="container">
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/life-events/">Life events</a></li>
+          <li><a href="/insights/" aria-current="page">Insights</a></li>
+          <li><a href="/insights/#resources">Resources</a></li>
+          <li><a href="/faq/">Questions people ask</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
 <main id="main">
 
   <section class="section">
