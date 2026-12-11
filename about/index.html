@@ -303,11 +303,14 @@
   .hero { position: relative; overflow: hidden; background: #14263A; }
   .hero-photo { position: absolute; top: 0; left: 0; width: 100%; height: calc(clamp(190px, 27vw, 350px) + 56px); object-fit: cover; object-position: center 45%; }
   .hero-photo--mountains { object-position: 84% min(-2.65vw, calc(342px - 29.2vw)); }
-  .hero-photo--pine { object-position: 12% 45%; }
+  .hero-photo--pond { object-position: 50% 35%; }
   .hero-photo--clouds { object-position: 50% 45%; }
   .hero-photo--lake { object-position: 40% 40%; }
   .hero-photo--street { object-position: 45% 20%; }
   .hero-photo--marina { object-position: 40% min(-6.06vw, calc(350px - 33.06vw)); }
+  .about-story { display: grid; gap: 2rem; }
+  .about-story-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 82%; border-radius: var(--radius); }
+  @media (min-width: 640px) { .about-story { grid-template-columns: minmax(0, 1fr) minmax(200px, 292px); gap: 2.5rem; align-items: start; } .about-story-photo { aspect-ratio: 3 / 4; } }
   .hero-space { height: clamp(190px, 27vw, 350px); }
   .site-nav { position: relative; background: #14263A; }
   .hero .site-nav { background: rgba(20, 38, 58, 0.88); }
@@ -343,8 +346,8 @@
   </header>
   <div class="hero">
     <picture>
-      <source srcset="/assets/hero-pine.webp" type="image/webp">
-      <img class="hero-photo hero-photo--pine" src="/assets/hero-pine.jpg" width="1932" height="760" alt="" fetchpriority="high" decoding="async">
+      <source srcset="/assets/hero-lake.webp" type="image/webp">
+      <img class="hero-photo hero-photo--lake" src="/assets/hero-lake.jpg" width="1574" height="661" alt="" fetchpriority="high" decoding="async">
     </picture>
     <div class="hero-space"></div>
     <nav class="site-nav" aria-label="Main">
@@ -367,8 +370,16 @@
         <div><p class="section-label">About</p></div>
         <div>
           <h1 class="section-heading section-heading--wide">About Scott Gravesande.</h1>
-          <p class="section-lead section-lead--spaced">Before I became a financial advisor in 2003, I was an independent film producer and agent. That work taught me how to manage complexity and many moving parts, and that what holds a project together is often less visible than what gets the attention. I still work that way.</p>
-          <p class="section-lead">What has kept me in this business for twenty-three years is simple: I enjoy helping people make important decisions. I try to be direct, accessible and practical, and to stay involved when the decisions aren&rsquo;t simple. For me, good advice isn&rsquo;t just about a transaction. It&rsquo;s about understanding the person well enough to know what the decision is really meant to accomplish.</p>
+          <div class="about-story">
+            <div>
+              <p class="section-lead section-lead--spaced">Before I became a financial advisor in 2003, I was an independent film producer and agent. That work taught me how to manage complexity and many moving parts, and that what holds a project together is often less visible than what gets the attention. I still work that way.</p>
+              <p class="section-lead">What has kept me in this business for twenty-three years is simple: I enjoy helping people make important decisions. I try to be direct, accessible and practical, and to stay involved when the decisions aren&rsquo;t simple. For me, good advice isn&rsquo;t just about a transaction. It&rsquo;s about understanding the person well enough to know what the decision is really meant to accomplish.</p>
+            </div>
+            <picture>
+              <source srcset="/assets/kayak.webp" type="image/webp">
+              <img class="about-story-photo" src="/assets/kayak.jpg" width="900" height="1200" alt="The bow of a blue kayak on a lake, with a pine leaning out over the water" decoding="async">
+            </picture>
+          </div>
           <img class="contact-photo contact-photo--page" src="/assets/scott-gravesande.jpg" alt="Scott Gravesande" width="104" height="104" decoding="async">
 
           <div class="about-block">
